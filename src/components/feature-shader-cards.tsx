@@ -8,9 +8,9 @@ import Link from "next/link"
 export default function FeatureShaderCards() {
     const getShaderConfig = (index: number) => {
         const configs = [
-            { proportion: 0.3, softness: 0.8, distortion: 0.15, swirl: 0.6, swirlIterations: 8, shape: "checks" as const, shapeScale: 0.08, colors: ["hsl(0, 0%, 5%)", "hsl(0, 0%, 15%)", "hsl(0, 0%, 8%)", "hsl(0, 0%, 12%)"] },
-            { proportion: 0.4, softness: 1.2, distortion: 0.2, swirl: 0.9, swirlIterations: 12, shape: "checks" as const, shapeScale: 0.12, colors: ["hsl(0, 0%, 8%)", "hsl(0, 0%, 18%)", "hsl(0, 0%, 12%)", "hsl(0, 0%, 20%)"] },
-            { proportion: 0.2, softness: 1.0, distortion: 0.1, swirl: 0.5, swirlIterations: 6, shape: "checks" as const, shapeScale: 0.15, colors: ["hsl(0, 0%, 4%)", "hsl(0, 0%, 14%)", "hsl(0, 0%, 6%)", "hsl(0, 0%, 16%)"] }
+            { proportion: 0.3, softness: 0.8, distortion: 0.15, swirl: 0.6, swirlIterations: 8, shape: "checks" as const, shapeScale: 0.08, colors: ["#081322", "#102844", "#0a1b2e", "#163350"] },
+            { proportion: 0.4, softness: 1.2, distortion: 0.2, swirl: 0.9, swirlIterations: 12, shape: "checks" as const, shapeScale: 0.12, colors: ["#0a1727", "#16365c", "#10243a", "#1b3d64"] },
+            { proportion: 0.2, softness: 1.0, distortion: 0.1, swirl: 0.5, swirlIterations: 6, shape: "checks" as const, shapeScale: 0.15, colors: ["#071523", "#102d47", "#0c2031", "#153650"] }
         ]
         return configs[index % configs.length]
     }
@@ -38,7 +38,7 @@ export default function FeatureShaderCards() {
                     <Link
                         href={`/projeler/${proje.slug}`}
                         key={proje.id}
-                        className="group relative flex flex-col min-h-[26rem] bg-black border border-white/10 hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 rounded-xl overflow-hidden"
+                        className="group relative flex flex-col min-h-[26rem] bg-card border border-white/10 hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 rounded-xl overflow-hidden"
                     >
                         {/* Arka Plan Shader */}
                         <div className="absolute inset-0">
@@ -46,7 +46,7 @@ export default function FeatureShaderCards() {
                         </div>
 
                         {/* Metin okunaklılığı için karartma katmanı */}
-                        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/30 to-black/80 pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/30 to-background/80 pointer-events-none" />
 
                         {/* İçerik */}
                         <div className="relative z-10 p-8 h-full flex flex-col justify-between">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { siteData } from '../data/site';
 
@@ -23,15 +24,13 @@ export default function Navbar() {
           <div
               className={`flex items-center justify-between px-6 sm:px-8 transition-all duration-500 rounded-lg ${
                   isScrolled
-                      ? 'bg-black/90 backdrop-blur-xl border border-white/10 py-3 shadow-lg'
-                      : 'bg-black/60 backdrop-blur-lg border border-white/5 py-4'
+                      ? 'bg-background/95 backdrop-blur-xl border border-white/10 py-3 shadow-lg'
+                      : 'bg-background/75 backdrop-blur-lg border border-white/10 py-4'
               }`}
           >
             {/* Logo */}
-            <Link href="/" className="flex flex-col group">
-              <span className="text-xl sm:text-2xl font-black tracking-tighter text-foreground uppercase leading-none group-hover:text-primary transition-colors">
-                {siteData.takim.ad}
-              </span>
+            <Link href="/" className="flex flex-col">
+              <Image {...siteData.takim.logo} alt={siteData.takim.ad} className="h-auto w-24 sm:w-28" />
               <span className="text-[8px] sm:text-[9px] text-muted-foreground tracking-[0.2em] uppercase mt-1">
                 {siteData.takim.okul}
               </span>
@@ -47,7 +46,7 @@ export default function Navbar() {
                   </svg>
                 </Link>
 
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-black/95 backdrop-blur-xl border border-white/10 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 flex flex-col shadow-2xl overflow-hidden">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-popover/95 backdrop-blur-xl border border-white/10 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 flex flex-col shadow-2xl overflow-hidden">
                   {siteData.yarismalar.map((proje) => (
                       <Link
                           key={proje.id}
@@ -68,7 +67,7 @@ export default function Navbar() {
             <div className="flex items-center">
               <Link
                   href="/basvuru"
-                  className="px-5 py-2 border border-white/20 text-white text-xs tracking-widest font-bold uppercase hover:bg-primary hover:border-primary hover:text-white transition-all duration-300 rounded-md"
+                  className="px-5 py-2 border border-primary/50 text-foreground text-xs tracking-widest font-bold uppercase hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all duration-300 rounded-md"
               >
                 Başvuru Yap
               </Link>

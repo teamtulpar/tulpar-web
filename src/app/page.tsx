@@ -56,8 +56,8 @@ export default function HomePage() {
                         <span className="text-white/80 text-xs font-mono tracking-widest uppercase mb-6 px-4 py-1.5 border border-white/20 bg-black/40 backdrop-blur-md rounded-sm shadow-lg">
                             {siteData.takim.okul}
                         </span>
-                        <h1 className="text-7xl sm:text-8xl md:text-[11rem] font-black text-white tracking-tighter uppercase leading-[0.85] drop-shadow-2xl">
-                            {siteData.takim.ad}
+                        <h1 className="w-full max-w-[42rem] drop-shadow-2xl">
+                            <Image {...siteData.takim.logo} alt={siteData.takim.ad} fetchPriority="high" className="h-auto w-full" />
                         </h1>
                         <h2 className="text-xl sm:text-3xl md:text-4xl text-white font-bold tracking-wider mt-8 uppercase drop-shadow-xl">
                             {siteData.takim.tamAd}

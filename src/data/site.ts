@@ -19,6 +19,7 @@ export interface PaydasItem {
 export const siteData = {
     takim: {
         ad: "TULPAR",
+        logo: { src: "/images/tulpar-beyaz.svg", width: 669, height: 114 },
         tamAd: "Tulpar AR-GE Takımı",
         okul: "Gazi Üniversitesi",
         fakulte: "Teknoloji Fakültesi",

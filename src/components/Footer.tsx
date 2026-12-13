@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { siteData } from '../data/site';
 
@@ -5,14 +6,12 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-      <footer className="border-t border-white/10 bg-black pt-16 pb-8">
+      <footer className="border-t border-white/10 bg-background pt-16 pb-8">
         <div className="site-container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
 
             <div className="flex flex-col gap-4">
-              <span className="text-2xl font-black tracking-tighter text-white uppercase leading-none">
-                {siteData.takim.ad}
-              </span>
+              <Image {...siteData.takim.logo} alt={siteData.takim.ad} className="h-auto w-28" />
               <p className="text-sm text-white/50 leading-relaxed max-w-sm mt-2">
                 Gazi Üniversitesi bünyesinde yarışmalara hazırlanan AR-GE ve mühendislik takımı.
               </p>

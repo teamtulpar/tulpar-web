@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-    themeColor: '#09090b',
+    themeColor: '#07111c',
     width: 'device-width',
     initialScale: 1,
 };
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode; }) {
     return (
         <html lang="tr" className={`${geistSans.variable} ${geistMono.variable} h-full`}>
-        <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary/30 selection:text-primary-foreground">
+        <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary/30 selection:text-foreground">
         <div className="relative z-10 flex min-h-full flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>
