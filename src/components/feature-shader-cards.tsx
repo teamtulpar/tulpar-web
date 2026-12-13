@@ -9,7 +9,7 @@ export default function FeatureShaderCards() {
     const getShaderConfig = (index: number) => {
         const configs = [
             { proportion: 0.3, softness: 0.8, distortion: 0.15, swirl: 0.6, swirlIterations: 8, shape: "checks" as const, shapeScale: 0.08, colors: ["hsl(0, 0%, 5%)", "hsl(0, 0%, 15%)", "hsl(0, 0%, 8%)", "hsl(0, 0%, 12%)"] },
-            { proportion: 0.4, softness: 1.2, distortion: 0.2, swirl: 0.9, swirlIterations: 12, shape: "dots" as const, shapeScale: 0.12, colors: ["hsl(0, 0%, 8%)", "hsl(0, 0%, 18%)", "hsl(0, 0%, 12%)", "hsl(0, 0%, 20%)"] },
+            { proportion: 0.4, softness: 1.2, distortion: 0.2, swirl: 0.9, swirlIterations: 12, shape: "checks" as const, shapeScale: 0.12, colors: ["hsl(0, 0%, 8%)", "hsl(0, 0%, 18%)", "hsl(0, 0%, 12%)", "hsl(0, 0%, 20%)"] },
             { proportion: 0.2, softness: 1.0, distortion: 0.1, swirl: 0.5, swirlIterations: 6, shape: "checks" as const, shapeScale: 0.15, colors: ["hsl(0, 0%, 4%)", "hsl(0, 0%, 14%)", "hsl(0, 0%, 6%)", "hsl(0, 0%, 16%)"] }
         ]
         return configs[index % configs.length]
