@@ -31,15 +31,15 @@ export const siteData = {
             slug: "ulgen",
             ad: "TULPAR Ülgen",
             kategori: "Hava Savunma Sistemleri (HSS)",
-            ozet: "Çelikkubbe projesi kapsamında otonom hedef tespiti ve dinamik izleme yeteneklerine sahip entegre hava savunma sistemi.",
+            ozet: "Çelikkubbe Hava Savunma Sistemleri Yarışması için çalışan TULPAR ekibi.",
             etiketler: ["Otonom Takip", "Görüntü İşleme", "Aviyonik"]
         },
         {
             id: "tulpar-roket",
             slug: "roket",
             ad: "TULPAR Roket",
-            kategori: "Roket Yarışması",
-            ozet: "Özgün aviyonik sistemler, aerodinamik tasarım ve kurtarma sistemleri ile donatılmış orta irtifa test roketi.",
+            kategori: "Orta İrtifa Roket Yarışması",
+            ozet: "TEKNOFEST Orta İrtifa Roket Yarışması için roket geliştiren ekip.",
             etiketler: ["Aerodinamik", "Kurtarma Sistemi", "Gömülü Yazılım"]
         },
         {
@@ -47,7 +47,7 @@ export const siteData = {
             slug: "payna",
             ad: "TULPAR Payna",
             kategori: "Finansal Teknolojiler",
-            ozet: "Finansal teknolojiler alanında güvenli işlem, veri analitiği ve yenilikçi yazılım çözümleri.",
+            ozet: "Finansal Teknolojiler Yarışması için yazılım ve veri analizi üzerine çalışan ekip.",
             etiketler: ["FinTech", "Veri Analitiği", "Yazılım"]
         }
     ],

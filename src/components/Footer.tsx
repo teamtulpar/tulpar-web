@@ -1,47 +1,34 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { siteData } from '../data/site';
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const { eposta, instagram, linkedin } = siteData.iletisim;
 
   return (
-      <footer className="border-t border-white/10 bg-background pt-16 pb-8">
-        <div className="site-container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
-
-            <div className="flex flex-col gap-4">
-              <Image {...siteData.takim.logo} alt={siteData.takim.ad} className="h-auto w-28" />
-              <p className="text-sm text-white/50 leading-relaxed max-w-sm mt-2">
-                Gazi Üniversitesi bünyesinde yarışmalara hazırlanan AR-GE ve mühendislik takımı.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-bold text-white/70 tracking-widest uppercase">Sayfalar</h3>
-              <ul className="flex flex-col gap-3 text-sm text-white/50">
-                <li><Link href="/" className="hover:text-white transition-colors">Ana Sayfa</Link></li>
-                <li><Link href="/#projeler" className="hover:text-white transition-colors">Projeler</Link></li>
-                <li><Link href="/duyurular" className="hover:text-white transition-colors">Duyurular</Link></li>
-                <li><Link href="/basvuru" className="hover:text-white transition-colors">Başvuru Formu</Link></li>
-              </ul>
-            </div>
-
-            <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-bold text-white/70 tracking-widest uppercase">İletişim</h3>
-              <div className="flex flex-col gap-3 text-sm text-white/50">
-                <a href={siteData.iletisim.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
-                <a href={siteData.iletisim.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a>
-                <a href={`mailto:${siteData.iletisim.eposta}`} className="hover:text-white transition-colors">{siteData.iletisim.eposta}</a>
-              </div>
-            </div>
-
+    <footer id="iletisim" className="border-t border-white/10 bg-[#081726]">
+      <div className="site-container">
+        <div className="grid items-end gap-x-12 gap-y-7 py-11 sm:grid-cols-[2fr_1fr] sm:py-16">
+          <div className="min-w-0">
+            <h2 className="text-3xl font-medium tracking-tight sm:text-5xl">Sponsorluk ve iş birliği</h2>
+            <a href={`mailto:${eposta}`} className="editorial-link mt-2 break-all text-primary">
+              {eposta} <ArrowUpRight size={17} className="shrink-0" aria-hidden="true" />
+            </a>
           </div>
-
-          <div className="pt-8 border-t border-white/10 text-xs text-white/40 text-center md:text-left">
-            <p>© {currentYear} {siteData.takim.tamAd}. Tüm hakları saklıdır.</p>
-          </div>
+          <nav aria-label="TULPAR sosyal medya" className="flex flex-wrap gap-x-5 sm:justify-end">
+            <a href={instagram} target="_blank" rel="noopener noreferrer" className="editorial-link">Instagram <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={linkedin} target="_blank" rel="noopener noreferrer" className="editorial-link">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
+          </nav>
         </div>
-      </footer>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-white/15 py-6">
+          <Link href="/" className="block w-24">
+            <Image {...siteData.takim.logo} alt="TULPAR" className="h-auto w-full" />
+          </Link>
+          <p className="text-sm text-muted-foreground">{siteData.takim.okul}</p>
+          <Link href="/katil" className="editorial-link">Başvuru <ArrowUpRight size={14} aria-hidden="true" /></Link>
+        </div>
+      </div>
+    </footer>
   );
 }

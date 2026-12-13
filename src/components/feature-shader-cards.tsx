@@ -1,7 +1,7 @@
 "use client"
 
 import { Warp } from "@paper-design/shaders-react"
-import { Shield, Rocket, LineChart } from "lucide-react"
+import { ArrowUpRight, Shield, Rocket, LineChart } from "lucide-react"
 import { siteData } from "../data/site"
 import Link from "next/link"
 
@@ -31,46 +31,37 @@ export default function FeatureShaderCards() {
     }
 
     return (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {siteData.yarismalar.map((proje, index) => {
-                const shaderConfig = getShaderConfig(index)
-                return (
-                    <Link
-                        href={`/projeler/${proje.slug}`}
-                        key={proje.id}
-                        className="group relative flex flex-col min-h-[26rem] bg-card border border-white/10 hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 rounded-xl overflow-hidden"
-                    >
-                        {/* Arka Plan Shader */}
-                        <div className="absolute inset-0">
-                            <Warp style={{ height: "100%", width: "100%" }} {...shaderConfig} scale={1} rotation={0} speed={0.5} />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-6">
+            {siteData.yarismalar.map((proje, index) => (
+                <Link
+                    href={`/projeler/${proje.slug}`}
+                    key={proje.id}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-card transition-colors hover:border-primary/60"
+                >
+                    <div className="relative isolate flex h-28 items-center justify-between overflow-hidden border-b border-white/12 bg-secondary px-5 sm:h-36 lg:h-40 lg:px-7" aria-hidden="true">
+                        <div className="absolute inset-0 -z-20">
+                            <Warp style={{ height: "100%", width: "100%" }} {...getShaderConfig(index)} scale={1} rotation={0} speed={0.5} />
                         </div>
-
-                        {/* Metin okunaklılığı için karartma katmanı */}
-                        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/30 to-background/80 pointer-events-none" />
-
-                        {/* İçerik */}
-                        <div className="relative z-10 p-8 h-full flex flex-col justify-between">
-                            {/* Üst Kısım: İkon */}
-                            <div className="opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 bg-black/30 p-3 rounded-lg border border-white/5 backdrop-blur-sm w-fit">
-                                {getIcon(proje.kategori)}
-                            </div>
-
-                            {/* Alt Kısım: Hiyerarşik Metinler */}
-                            <div className="mt-auto pt-8 flex flex-col">
-                                <span className="text-primary font-mono text-xs font-bold tracking-widest uppercase mb-3 drop-shadow-md leading-relaxed">
-                                    {getYarismaAdi(proje.id)}
-                                </span>
-                                <h3 className="text-3xl font-black mb-3 text-white uppercase tracking-tight drop-shadow-lg">
-                                    {proje.ad}
-                                </h3>
-                                <p className="text-white/70 font-light text-sm leading-relaxed line-clamp-3 drop-shadow-md">
-                                    {proje.ozet}
-                                </p>
-                            </div>
+                        <div className="absolute inset-0 -z-10 bg-linear-to-r from-background/65 to-transparent" />
+                        <div className="grid size-12 place-items-center rounded-xl border border-white/20 bg-background/55 lg:size-14">
+                            {getIcon(proje.kategori)}
                         </div>
-                    </Link>
-                )
-            })}
+                        <ArrowUpRight size={22} className="text-primary transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
+                    </div>
+                    <div className="flex grow flex-col p-5 lg:p-7">
+                        <p className="mb-2 text-xs font-medium leading-relaxed text-primary md:min-h-9">
+                            {getYarismaAdi(proje.id)}
+                        </p>
+                        <h3 className="mb-3 text-2xl font-semibold tracking-tight text-white lg:text-3xl">{proje.ad}</h3>
+                        <p className="mb-5 text-sm leading-relaxed text-muted-foreground">{proje.ozet}</p>
+                        <ul className="mt-auto flex flex-wrap gap-2">
+                            {proje.etiketler.map((etiket) => (
+                                <li key={etiket} className="rounded-md border border-white/10 px-2 py-1 text-xs text-foreground">{etiket}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </Link>
+            ))}
         </div>
     )
 }

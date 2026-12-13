@@ -32,9 +32,12 @@ export default function RootLayout({ children }: { children: React.ReactNode; })
     return (
         <html lang="tr" className={`${geistSans.variable} ${geistMono.variable} h-full`}>
         <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary/30 selection:text-foreground">
+        <a href="#icerik" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-primary-foreground">
+            İçeriğe geç
+        </a>
         <div className="relative z-10 flex min-h-full flex-col">
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main id="icerik" tabIndex={-1} className="flex-1">{children}</main>
             <Footer />
         </div>
         </body>
